@@ -235,6 +235,10 @@ b,strong,h1,h2,h3,h4,th,summary,.kp-tag,.grp,.pill,.ix-bar,.cv-title,.hdr-title,
 .hdr-title,.cv-title,.qr-name h2{letter-spacing:.01em}
 .kp-tag,.grp,.pill,.hdr-eye,.cv-eye,.qr-pill{letter-spacing:.08em}
 b,strong{color:inherit}
+
+/* bus del encabezado también en pantallas angostas */
+@media(max-width:600px){.hdr .hdr-bus{display:block!important;width:66px;top:7px;right:86px;animation:drift 3.6s ease-in-out infinite}.hdr-text{top:30px!important}}
+@media(max-width:360px){.hdr .hdr-bus{right:64px;width:58px}}
 [hidden]{display:none!important}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -243,7 +247,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .mv{transition:all .45s ease}
 @media(max-width:899px){.tab{width:44px}.tab-ic{width:28px;height:28px;font-size:.9rem}.tab-lb{font-size:.48rem;max-width:42px}.page{padding-right:74px}.hdr{margin-right:-74px}}
 @media(max-height:620px) and (max-width:899px){.tab-lb{display:none}}
-@media(max-width:600px){.hdr-bus{display:none}.hdr-text{padding:0 8% 0 30%}.lead{text-align:left}}
+@media(max-width:600px){.hdr-text{padding:0 8% 0 30%}.lead{text-align:left}}
 .stat .pill{white-space:normal}
 @media(prefers-reduced-motion:reduce){.pages,.mv{transition:none}.whl,.hdr-bus,.hdr-dash,.cv-go,.page.act .col>*{animation:none}}
 </style>
@@ -491,7 +495,7 @@ $('.hdr[data-ix]').innerHTML=hdrBg('ix')+busIc+`<div class="hdr-text"><h1 class=
 /* índice */
 const chapters=pages.filter(p=>p.dataset.eye);
 const tagTxt=['Ficha técnica','Dimensiones','Normas','Adecuación','Simulador','Riesgo','Gálibos','Barreras','Cierre'];
-$('#ixList').innerHTML=chapters.map((p,i)=>`<li><button class="ix-row" data-go="${p.dataset.id}"><span class="ix-num">${i+1}</span><span class="ix-bar">${p.dataset.ic} ${p.dataset.h?p.dataset.h:p.dataset.t==='Normativa'?'Marco normativo':p.dataset.t==='Plan'?'Plan de acción':p.dataset.t==='ECAS'?'ECAS vs. andén':p.dataset.t==='Bahías'?'Bahías de embarque':p.dataset.t}<span class="tag">${tagTxt[i]}</span></span></button></li>`).join('');
+$('#ixList').innerHTML=chapters.map((p,i)=>`<li><button class="ix-row" data-go="${p.dataset.id}"><span class="ix-num">${i+1}</span><span class="ix-bar">${p.dataset.ic} ${p.dataset.h?p.dataset.h:p.dataset.t==='Normativa'?'Marco normativo':p.dataset.t==='Plan'?'Plan de acción':p.dataset.t==='ECAS'?'ECAS vs. andén':p.dataset.t==='Bahías'?'Bahías de embarque':p.dataset.t}<span class="tag">Ver</span></span></button></li>`).join('');
 
 /* navegación */
 let cur=0;const pg=$('#pages');
