@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flota Yutong en plataforma</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap" rel="stylesheet">
 <style>
 /* VOICE: guía Aero Safety · Riesgo y Cumplimiento Talma, mismo sistema que "Procedimientos Aerolíneas Cliente"
    IDEA: libro de rampa: portada, índice con barras verdes, capítulos con encabezado azul
@@ -14,7 +14,7 @@
 :root{color-scheme:light;--navy:#0B2F6B;--blue:#0B45A5;--blue2:#1E6FE0;--sky:#3DA0F6;--green:#8FD14F;--green2:#6FB82A;--lime:#D9F0B4;
 --bg:#F2F7FC;--ink:#111;--soft:#4A6280;--line:#DCE6F2;--shadow:rgba(11,37,69,.14);
 --A:#2E8B57;--B:#1E6FE0;--C:#E0923C;--D:#D2492F;--yel:#F2C200;
---ff:'Century Gothic',CenturyGothic,AppleGothic,'URW Gothic','Avant Garde',Poppins,sans-serif}
+--ff:'Century Gothic',CenturyGothic,'Didact Gothic','URW Gothic L','URW Gothic',AppleGothic,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 html{font-size:clamp(14px,4.1vw,17px)}
@@ -228,6 +228,13 @@ html body .page:not(.cover):not(.qrpage) .kp .kp-bd p.kp-tag{text-align:center!i
 .hdr-text{padding:0 8px!important;text-align:center!important;align-items:center!important}
 .hdr-title,.ix-title{text-align:center!important;width:100%}
 @media(max-width:600px){.ixl{display:none}.ixfab{padding:8px 10px!important}}
+
+/* ---------- tipografía Century Gothic, sin negrita ---------- */
+html body,html body *,html body *::before,html body *::after,svg text{font-family:'Century Gothic',CenturyGothic,'Didact Gothic','URW Gothic L','URW Gothic',AppleGothic,sans-serif!important;font-weight:400!important;font-synthesis:none}
+b,strong,h1,h2,h3,h4,th,summary,.kp-tag,.grp,.pill,.ix-bar,.cv-title,.hdr-title,.ix-title{font-weight:400!important}
+.hdr-title,.cv-title,.qr-name h2{letter-spacing:.01em}
+.kp-tag,.grp,.pill,.hdr-eye,.cv-eye,.qr-pill{letter-spacing:.08em}
+b,strong{color:inherit}
 [hidden]{display:none!important}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
